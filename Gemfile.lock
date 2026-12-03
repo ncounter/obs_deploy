@@ -98,7 +98,7 @@ PLATFORMS
   ruby
 
 DEPENDENCIES
-  bundler (~> 2.5)
+  bundler (~> 4.0)
   obs_deploy!
   pry
   rake (~> 13.4)
@@ -108,4 +108,4 @@ DEPENDENCIES
   webmock
 
 BUNDLED WITH
-   2.5.23
+   4.1.1
