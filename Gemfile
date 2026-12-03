@@ -5,7 +5,7 @@ source 'https://rubygems.org'
 # Specify your gem's dependencies in obs_deploy.gemspec
 gemspec
 
-gem 'bundler', '~> 2.0'
+gem 'bundler', '~> 2.5'
 gem 'pry'
 gem 'rake', '~> 13.4'
 gem 'rspec', '~> 3.13'
