@@ -22,4 +22,28 @@ RSpec.describe ObsDeploy::SSH do
       it { expect(subject.build_command).to eq(['ssh', '-tt', 'root@localhost', '-p', '2222']) }
     end
   end
+
+  describe '#run' do
+    subject(:ssh) { described_class.new }
+
+    it 'calls Cheetah.run with the full ssh command' do
+      expect(Cheetah).to receive(:run).with(
+        ['ssh', '-tt', 'root@localhost', 'status', 'obs-api-support.target'],
+        logger: anything
+      )
+      ssh.run(['status', 'obs-api-support.target'])
+    end
+
+    context 'with custom server and port' do
+      subject(:ssh) { described_class.new(server: 'example.com', port: 2222) }
+
+      it 'builds the command with server and port' do
+        expect(Cheetah).to receive(:run).with(
+          ['ssh', '-tt', 'root@example.com', '-p', '2222', 'refresh'],
+          logger: anything
+        )
+        ssh.run(['refresh'])
+      end
+    end
+  end
 end

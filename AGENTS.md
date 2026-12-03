@@ -8,9 +8,14 @@
 - `bundle exec rubocop` — lint
 - Run the battery after dependency changes
 
+## Battery
+- Ruby: `bundle exec rake spec` — RSpec suite with SimpleCov coverage, ~5s
+- Run after dependency changes to catch regressions from gem version bumps
+
 ## Conventions
 - Tests use WebMock; network access is disabled in the test suite (`WebMock.disable_net_connect!`). Stub HTTP requests with `stub_request` instead of hitting real endpoints.
 - Fixtures live in `spec/fixtures/`; regenerate with `curl -si $URL > spec/fixtures/$FILE`.
 - CLI commands use `dry-cli` (see `lib/obs_deploy/cli/commands/`).
 - SSH commands are sent via `cheetah` (see `lib/obs_deploy/ssh.rb`, `SSH#run`).
 - Ruby 3.1+ (see `.rubocop.yml` `TargetRubyVersion`).
+- Write commits in Conventional Commits format, e.g. `feat: add X` or `fix(scope): correct Y`.
