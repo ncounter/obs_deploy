@@ -10,5 +10,5 @@ gem 'pry'
 gem 'rake', '~> 13.4'
 gem 'rspec', '~> 3.13'
 gem 'rubocop'
-gem 'simplecov', '~> 0.22', require: false
+gem 'simplecov', '~> 1.0', require: false
 gem 'webmock'
